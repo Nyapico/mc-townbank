@@ -1,0 +1,20 @@
+name: townbank
+version: 1.0.0
+main: townbank.TownBankMain
+api-version: '1.21'
+prefix: townbank
+# Vault（VaultUnlocked）が居ないと vault2 のサービスを登録できない。
+depend: [Vault]
+# Towny より先に読み込ませる。Towny は onEnable の setupEconomy で
+# vault2 のサービスを1回だけ探しに来るので、その時点で登録済みでなければ拾われない。
+loadbefore: [Towny]
+commands:
+  townbank:
+    description: 町・国の口座の確認と一括投入
+    usage: /townbank <status|list|import>
+    permission: townbank.admin
+    aliases: [tbank]
+permissions:
+  townbank.admin:
+    description: townbank の管理コマンド
+    default: op
